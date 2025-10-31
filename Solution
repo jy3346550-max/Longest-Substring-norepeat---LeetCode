@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) 
+    {
+        int maxLength = 0;
+        string ph;
+
+        for (char c : s)
+        {
+            size_t pos = ph.find(c);
+            if (pos != string::npos)
+            {
+                ph = ph.substr(pos + 1);
+            }
+
+            ph = ph + c;
+            if (ph.length() > maxLength)
+            {
+                maxLength = ph.length();
+            }
+        }
+
+        return maxLength;
+    }
+};
